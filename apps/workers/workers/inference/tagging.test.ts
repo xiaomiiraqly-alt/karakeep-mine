@@ -314,7 +314,7 @@ describe("tagging failure safety", () => {
     expect(infer).toHaveBeenCalledTimes(1);
     expect(mocks.update).toHaveBeenCalledTimes(1);
   });
-  it("expands AI and human placeholders from their own attachment counters", async () => {
+  it("keeps tags with human attachments out of the AI placeholder", async () => {
     mocks.prompts.mockResolvedValue([{ text: "AI=$aiTags; HUMAN=$userTags" }]);
     mocks.tagsApi.mockResolvedValue({
       tags: [
@@ -323,10 +323,11 @@ describe("tagging failure safety", () => {
           numBookmarksByAttachedType: { ai: 2, human: 0 },
         },
         { name: "Ручной", numBookmarksByAttachedType: { ai: 0, human: 3 } },
+        { name: "Общий", numBookmarksByAttachedType: { ai: 2, human: 1 } },
       ],
     });
     const infer = vi.fn(async (prompt: string) => {
-      expect(prompt).toContain("AI=[Автоматический]; HUMAN=[Ручной]");
+      expect(prompt).toContain("AI=[Автоматический]; HUMAN=[Ручной, Общий]");
       return { response: '{"tags":[]}' };
     });
     await runTagging("b", job(), client(infer));
