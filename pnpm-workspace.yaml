@@ -71,6 +71,8 @@ patchedDependencies:
   # Android Gradle Plugin 9 (Expo SDK 58) rejects proguard-android.txt. Fixed
   # upstream in 0.24.12; drop this when upgrading.
   react-native-blob-util@0.21.2: patches/react-native-blob-util@0.21.2.patch
+  # Adapt header downloads to the tar 8 API used by the security override.
+  node-gyp@13.0.2: patches/node-gyp@13.0.2.patch
 
 # Docker builds can prune packages that use one of the root patches.
 allowUnusedPatches: true
